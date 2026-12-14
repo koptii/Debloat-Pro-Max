@@ -521,6 +521,10 @@
                                             </StackPanel>
                                         </Button>
                                     </UniformGrid>
+                                    <Button x:Name="InstallAppsBtn" Content="Install apps" HorizontalAlignment="Center"
+                                            MinWidth="466" Height="42" Margin="0,8,0,0" FontSize="16"
+                                            Style="{DynamicResource SecondaryButtonStyle}"
+                                            ToolTip="Select desktop apps and browser extensions without applying any tweaks"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

@@ -258,7 +258,7 @@ Write-Host "                   " -NoNewline; Write-Host "  |  " -ForegroundColor
 Write-Host "                   " -NoNewline; Write-Host "    (" -ForegroundColor Yellow -NoNewline; Write-Host "'''" -ForegroundColor Red -NoNewline; Write-Host ") " -ForegroundColor Yellow -NoNewline; Write-Host "   *  *" -ForegroundColor DarkYellow
 Write-Host "                   " -NoNewline; Write-Host "    ( " -ForegroundColor DarkYellow -NoNewline; Write-Host "'" -ForegroundColor Red -NoNewline; Write-Host " )   " -ForegroundColor DarkYellow -NoNewline; Write-Host "*" -ForegroundColor Yellow
 Write-Host ""
-Write-Host "             Win11Debloat is launching..." -ForegroundColor White
+Write-Host "             Debloat Pro max is launching..." -ForegroundColor White
 Write-Host "                Keep this window open" -ForegroundColor DarkGray
 Write-Host ""
 Write-Host ""
@@ -432,6 +432,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/GUI/MainWindow-TweaksBuilder.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-Navigation.ps1"
 . "$PSScriptRoot/Scripts/GUI/MainWindow-Deployment.ps1"
+. "$PSScriptRoot/Scripts/GUI/Show-InstallApps.ps1"
 . "$PSScriptRoot/Scripts/GUI/Show-MainWindow.ps1"
 . "$PSScriptRoot/Scripts/GUI/Show-AboutDialog.ps1"
 . "$PSScriptRoot/Scripts/GUI/Show-Bubble.ps1"

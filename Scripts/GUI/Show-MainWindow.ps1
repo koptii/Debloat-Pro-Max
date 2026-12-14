@@ -72,6 +72,10 @@ function Invoke-MainWindowSession {
 
     $script:MainWindow = $window
     $script:GuiWindow = $window
+    $window.FindName('InstallAppsBtn').Add_Click({
+        try { Show-InstallApps -Owner $script:GuiWindow }
+        catch { [void][Windows.MessageBox]::Show($_.Exception.Message, 'Install apps') }
+    })
 
     # ---- Handle unhandled exceptions on the dispatcher thread ----
     $dispatcherErrorHandler = [System.Windows.Threading.DispatcherUnhandledExceptionEventHandler]{

@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="%LANG:AboutTitle%"
+        Title="Debloat Pro max"
         Width="500"
         SizeToContent="Height"
         ResizeMode="NoResize"
@@ -22,7 +22,7 @@
 
             <!-- Title Bar -->
             <Grid Grid.Row="0" x:Name="TitleBar" Style="{DynamicResource ModalTitleBarStyle}">
-                <TextBlock Text="%LANG:AboutTitle%"
+                <TextBlock Text="Debloat Pro max"
                            Style="{DynamicResource ModalTitleTextStyle}"/>
             </Grid>
 

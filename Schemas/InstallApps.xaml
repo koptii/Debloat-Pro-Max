@@ -1,0 +1,35 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Debloat Pro max | Install apps" Width="1030" Height="660" MinWidth="810" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBgColor}" Foreground="{DynamicResource AppFgColor}">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Install apps" FontSize="24" FontWeight="SemiBold"/>
+            <TextBlock Text="Choose apps for this Windows session. Hover for details. Nothing is removed or upgraded." Margin="0,6,0,14"/>
+            <DockPanel Name="Tools" Margin="0,0,0,12">
+                <Button Name="Preset" Content="Essentials" Style="{DynamicResource SecondaryButtonStyle}" Padding="12,6"/>
+                <Button Name="Clear" Content="Clear all" Style="{DynamicResource SecondaryButtonStyle}" Padding="12,6" Margin="8,0"/>
+                <Button Name="LoadProfile" Content="Load profile" Style="{DynamicResource SecondaryButtonStyle}" Padding="12,6"/>
+                <Button Name="SaveProfile" Content="Save profile" Style="{DynamicResource SecondaryButtonStyle}" Padding="12,6" Margin="8,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Search" VerticalAlignment="Center" Margin="6"/>
+                    <TextBox Name="Query" Width="180" Padding="6" VerticalContentAlignment="Center" AutomationProperties.Name="Search applications"/>
+                </StackPanel>
+            </DockPanel>
+            <ProgressBar Name="Progress" Height="6" Visibility="Collapsed"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock Name="Summary" TextWrapping="Wrap" Margin="0,10"/>
+            <CheckBox Name="Consent" Content="I accept the WinGet source and selected package agreements" Visibility="Collapsed" Margin="0,0,0,12"/>
+            <DockPanel>
+                <Button Name="Back" Content="Close" Style="{DynamicResource SecondaryButtonStyle}" Padding="18,7"/>
+                <Button Name="Next" HorizontalAlignment="Right" Style="{DynamicResource PrimaryButtonStyle}" Padding="18,7"/>
+            </DockPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <UniformGrid Name="Cards" Columns="3"/>
+                <StackPanel Name="Details"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,76 +1,24 @@
-# Win11Debloat
+# Debloat Pro max
 
-[![GitHub Release](https://img.shields.io/github/v/release/Raphire/Win11Debloat?style=for-the-badge&label=Latest%20release)](https://github.com/Raphire/Win11Debloat/releases/latest)
-[![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Raphire/Win11Debloat/discussions)
-[![Static Badge](https://img.shields.io/badge/Documentation-_?style=for-the-badge&logo=bookstack&color=grey)](https://github.com/Raphire/Win11Debloat/wiki/)
+A Windows setup assistant based on [Raphire’s Win11Debloat](https://github.com/Raphire/Win11Debloat). This fork adds an optional application installer to the original removal, customization and recovery tools. The upstream MIT license and credits are preserved.
 
- Win11Debloat is a lightweight, easy to use PowerShell script that allows you to quickly declutter and customize your Windows experience, no installation required! You can use it to remove pre-installed apps, disable telemetry, remove intrusive interface elements and much more. No need to painstakingly go through all the settings yourself or remove apps one by one. Win11Debloat makes the process quick and easy!
+## Start here
 
-The script also includes many features that system administrators and power users will enjoy. Such as a powerful command-line interface, support for Windows Audit mode and the ability to make changes to other Windows users. You can also easily export & import your preferred settings, allowing you to quickly apply the same settings on all your systems. Please refer to our [wiki](https://github.com/Raphire/Win11Debloat/wiki) for more details.
+1. Download this fork with **Code → Download ZIP** and extract the entire folder.
+2. Review the scripts and run **Run.bat** on Windows 11. The original launcher requests administrator access. The entry point remains `Win11Debloat.ps1` for compatibility.
+3. Choose **Install apps** on the home screen. This opens a separate selection and review window. Default Mode applies system tweaks and is unnecessary for installing apps.
 
-![Win11Debloat Menu](/Assets/Images/menu.png)
+Use current Microsoft App Installer (WinGet). **Essentials** selects Everything, WizTree, SumatraPDF, ShareX, VLC, 7-Zip and Bulk Crap Uninstaller. Other choices include PDFgear, OBS Studio, mpv, NanaZip and Revo Uninstaller. Search retains hidden selections. Application profiles are JSON arrays of catalog IDs and are separate from tweak profiles.
 
-#### Did this script help you? Please consider buying me a cup of coffee to support my work
+Review agreements before confirming. WinGet installs exact IDs from its community source without upgrading installed versions. Cancel skips remaining packages after the current installer finishes. Check each result and uncheck successful entries before retrying. Installs affect the active session or computer, including when a different removal target is selected. WinGet must remain installed.
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M5C6UPC)
+Browser extensions open in Mozilla Add-ons or Chrome Web Store for manual approval. Choose default apps in Windows Settings. This preview leaves Windows Search and app preferences alone. Tweak backups do not undo third-party installs. Check commercial licenses, especially for WizTree. Test in a disposable Windows VM first.
 
-## Usage
+## Upstream features
 
-> [!Warning]
-> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/Raphire/Win11Debloat/issues).
+The following documentation and screenshot describe the original Win11Debloat functionality. Upstream links and donations credit Raphire.
 
-### Quick method
-
-Download & run the script automatically via PowerShell.
-
-1. Open PowerShell or Terminal.
-2. Copy and paste the command below into PowerShell:
-
-```PowerShell
-& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))
-```
-
-3. Wait for the script to automatically download and launch Win11Debloat.
-4. Carefully read through and follow the on-screen instructions.
-
-This method supports command-line parameters to customize the behaviour of the script. Please click [here](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface#parameters) for more information.
-
-### Traditional method
-
-<details>
-  <summary>Manually download & run the script.</summary><br/>
-
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
-  2. Navigate to the Win11Debloat folder
-  3. Double click the `Run.bat` file to start the script. NOTE: If the console window immediately closes and nothing happens, try the advanced method below.
-  4. Accept the Windows UAC prompt to run the script as administrator, this is required for the script to function.
-  5. Carefully read through and follow the on-screen instructions.
-</details>
-
-### Advanced method
-
-<details>
-  <summary>Manually download the script & run the script via PowerShell. Recommended for advanced users.</summary><br/>
-
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
-  2. Open PowerShell or Terminal as an administrator.
-  3. Temporarily enable PowerShell execution by entering the following command:
-
-  ```PowerShell
-  Set-ExecutionPolicy Bypass -Scope Process -Force
-  ```
-
-  4. In PowerShell, navigate to the directory where the files were extracted. Example: `cd c:\Win11Debloat`
-  5. Now run the script by entering the following command:
-
-  ```PowerShell
-  .\Win11Debloat.ps1
-  ```
-
-  6. Carefully read through and follow the on-screen instructions.
-
-  This method supports command-line parameters to customize the behaviour of the script. Please click [here](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface#parameters) for more information.
-</details>
+![Upstream interface](Assets/Images/menu.png)
 
 ## Features
 

@@ -1,0 +1,16 @@
+[
+ {"name":"Everything","id":"voidtools.Everything","group":"File search","hint":"Search files by name. Windows Search stays available.","essential":true},
+ {"name":"WizTree","id":"AntibodySoftware.WizTree","group":"Disk space","hint":"See which folders take up space. Free for personal use.","essential":true},
+ {"name":"uBlock Origin","id":"firefox","group":"Browser extensions","hint":"Firefox · manual installation from Mozilla Add-ons"},
+ {"name":"uBlock Origin Lite","id":"chrome","group":"Browser extensions","hint":"Chrome · manual installation from the Chrome Web Store"},
+ {"name":"SumatraPDF","id":"SumatraPDF.SumatraPDF","group":"PDF readers","hint":"Lightweight PDF and ebook reader","essential":true},
+ {"name":"PDFgear","id":"PDFgear.PDFgear","group":"PDF readers","hint":"Read, edit and annotate PDFs"},
+ {"name":"ShareX","id":"ShareX.ShareX","group":"Screen capture","hint":"Capture and annotate screenshots. Check upload preferences before sharing.","essential":true},
+ {"name":"OBS Studio","id":"OBSProject.OBSStudio","group":"Screen capture","hint":"Record video and stream"},
+ {"name":"VLC","id":"VideoLAN.VLC","group":"Media players","hint":"Play music and video","essential":true},
+ {"name":"mpv","id":"shinchiro.mpv","group":"Media players","hint":"Minimal player · shinchiro Windows build"},
+ {"name":"7-Zip","id":"7zip.7zip","group":"Archives","hint":"Create and extract archives","essential":true},
+ {"name":"NanaZip","id":"M2Team.NanaZip","group":"Archives","hint":"Archive manager with modern Explorer integration"},
+ {"name":"Revo Uninstaller","id":"RevoUninstaller.RevoUninstaller","group":"Uninstallers","hint":"Remove programs and scan for leftovers"},
+ {"name":"Bulk Crap Uninstaller","id":"Klocman.BulkCrapUninstaller","group":"Uninstallers","hint":"Batch removal of installed programs","essential":true}
+]

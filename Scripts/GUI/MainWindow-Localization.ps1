@@ -19,6 +19,7 @@ function Update-WindowLanguageResources {
     $targets = @($Window, $Window.FindName('MainMenu'), $Window.FindName('PresetsPopup'), $Window.FindName('TweaksPresetsPopup')) | Where-Object { $null -ne $_ }
     foreach ($key in $keys) {
         $text = Get-Translation -Key $key -Section 'Chrome'
+        if ($key -in 'TitleBarAppName','HomeTitle','AppSelectionWindowTitle') { $text = $text -replace 'Win11Debloat', 'Debloat Pro max' }
         foreach ($target in $targets) { $target.Resources["Language_$key"] = $text }
     }
     Set-SupportLinkIcon -Icon $Window.FindName('KofiIcon')

@@ -153,10 +153,10 @@ $expectedArchiveHash = $null
 try {
     if ($Dev) {
         Write-Output "> Downloading development version of Win11Debloat..."
-        $sourceUri = "https://github.com/Raphire/Win11Debloat/archive/refs/heads/master.zip"
+        $sourceUri = "https://github.com/koptii/Win11Debloat/archive/refs/heads/master.zip"
     } else {
         Write-Output "> Downloading Win11Debloat..."
-        $release = Invoke-RestMethod https://api.github.com/repos/Raphire/Win11Debloat/releases/latest
+        $release = Invoke-RestMethod https://api.github.com/repos/koptii/Win11Debloat/releases/latest
         $sourceUri = $release.zipball_url
 
         $archiveAsset = @($release.assets | Where-Object { $_.name -ceq $releaseArchiveName }) | Select-Object -First 1
@@ -214,7 +214,7 @@ Expand-Archive $tempArchivePath $tempWorkPath
 Remove-Item $tempArchivePath
 
 # Move files
-Get-ChildItem -Path (Join-Path $tempWorkPath '*Win11Debloat-*') -Recurse | Move-Item -Destination $tempWorkPath
+Get-ChildItem -LiteralPath $tempWorkPath -Directory | Where-Object { $_.Name -match '^(koptii-)?(Win11Debloat|Debloat-Pro-max)-' } | Get-ChildItem | Move-Item -Destination $tempWorkPath
 
 # Quote a value so it survives CommandLineToArgvW parsing in the child process: double any backslash run that
 # precedes a quote or the closing quote, and escape embedded quotes, before wrapping the value in quotes.
