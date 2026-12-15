@@ -1,4 +1,4 @@
-# Debloat Pro Max Plus
+# Debloat Pro Max 
 
 Set up Windows 11 in one place. Remove unwanted preinstalled apps, customize Windows settings, install your favorite tools with WinGet, and save your app list for the next PC.
 
