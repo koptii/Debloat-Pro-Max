@@ -1,20 +1,32 @@
-# Debloat Pro Max 
+# Debloat Pro Max
 
-Set up Windows 11 in one place. Remove unwanted preinstalled apps, customize Windows settings, install your favorite tools with WinGet, and save your app list for the next PC.
+Set up a Windows 11 PC, remove preinstalled apps you don’t use, and install your favorite programs in one place.
 
-This fork adds **Install apps** to [Raphire’s Win11Debloat](https://github.com/Raphire/Win11Debloat). You can install software without applying a single Windows tweak. If you already use Win11Debloat, the familiar removal, customization and recovery tools are still here.
+**[Download Debloat Pro Max for Windows 11 (.zip)](https://github.com/koptii/Debloat-Pro-Max/archive/refs/heads/master.zip)** · [How to start](#getting-started)
+
+## Which option should I choose?
+
+| I want to… | Choose |
+| --- | --- |
+| Install apps like VLC or 7-Zip and leave my Windows settings alone | **Install apps** |
+| Pick which apps to remove or change what I see in Start and the taskbar | **Custom setup** |
+| Apply a preset of Windows changes | **Default mode** |
+
+**First time?** Start with **Install apps** if you only want software. Use **Custom setup** if you want to review each Windows change yourself.
 
 ## Getting started
 
-1. [Download the ZIP](https://github.com/koptii/Debloat-Pro-Max-Plus/archive/refs/heads/master.zip) and extract the entire folder.
-2. Review the scripts, then run **Run.bat**. The launcher requests administrator access and uses the original `Win11Debloat.ps1` entry point.
-3. Choose **Install apps** to install software, or **Custom setup** to review app removals and Windows settings. **Default mode** applies a preset of system changes.
+The tool needs administrator access. Back up important files before making changes. The app installer is in preview, so try it on a test PC or virtual machine first.
 
-Use a current version of [Microsoft App Installer](https://learn.microsoft.com/windows/package-manager/winget/) for WinGet. The installer is a preview. Test it in a disposable Windows VM before using it on your main PC.
+1. Download the ZIP above. Right-click it, choose **Extract All**, then open the extracted folder.
+2. Review the scripts. If you trust them, double-click **Run.bat** and approve the Windows administrator prompt.
+3. Choose an option from the table above. Read the selections carefully before applying changes.
 
-## Install your apps
+## How do I install a few apps?
 
-Start with **Essentials** to select seven tools, or pick individual apps. Hover over an app for details. Search filters the list and keeps your selections, including hidden ones. **Review selection** shows the full list before anything runs.
+Choose **Install apps**, then search for the programs you want. For example, pick **VLC** to play videos and **7-Zip** to open archives. Choose **Review selection** to see everything you picked, including apps hidden by your current search.
+
+**Essentials** selects seven programs at once. You can uncheck any you don’t want.
 
 | Category | Essentials | Other choices |
 | --- | --- | --- |
@@ -27,25 +39,31 @@ Start with **Essentials** to select seven tools, or pick individual apps. Hover 
 | Software removal | Bulk Crap Uninstaller | Revo Uninstaller |
 | Browser extensions | | uBlock Origin for Firefox, uBlock Origin Lite for Chrome |
 
-**Save profile** exports your selection as a JSON list of application IDs. Use **Load profile** on another PC to review and reuse it. Profiles store app choices only. Windows tweaks and individual program preferences are separate.
+## Common questions
 
-### What happens when you confirm
+### Can I use the same list on another PC?
 
-- WinGet processes one desktop package at a time using exact IDs from the [catalog](Config/InstallApps.json). Existing versions are kept. Check package terms before accepting, especially for commercial use.
-- **Cancel remaining** lets the current installer finish and skips the rest. Review the result for each package. To retry, go back and select only the failed items.
-- Browser extensions require your approval in the official browser store. The results screen also links to Windows default app settings. Everything leaves Windows Search available.
-- Installs apply to the active session or computer, even if you selected another user for app removal. Keep WinGet installed if you plan to use the picker again.
+Yes. Click **Save profile**, copy the saved file to the other PC, then choose **Load profile** and review the list. The file remembers your app choices. Windows settings and personal app preferences stay separate.
 
-## Customize Windows
+### What if an installation fails?
 
-Use the original setup screens to review preinstalled apps, privacy settings, suggested content, Start menu recommendations, taskbar layout, File Explorer preferences and more. Read each option before applying it. Some changes take effect after signing out or restarting.
+Update [Microsoft App Installer](https://learn.microsoft.com/windows/package-manager/winget/), which provides the Windows package manager (WinGet). Check the results and retry only the apps that failed. **Cancel remaining** lets the current installation finish and skips the rest. Browser extensions need your approval in the browser’s own store.
 
-Back up important data first. The recovery tools can restore supported settings from backups. They do not undo third-party installations. Removed apps may require manual reinstallation.
+### Can I undo changes?
 
-## Documentation and credits
+Backups can [restore supported Windows settings](https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes). You may need to reinstall removed apps or uninstall programs you added yourself. Some changes take effect after you sign out or restart.
 
-- [Upstream documentation](https://github.com/Raphire/Win11Debloat/wiki) covers the original tweaks, command-line options and deployment modes.
-- [Reverting changes](https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes) explains recovery for the original Windows tweaks.
-- [Installer checks](Tests/CheckInstallApps.ps1) validate profiles, package arguments and simulated WinGet results offline.
+<details>
+<summary>Installation details and developer checks</summary>
 
-Debloat Pro Max Plus builds on [Win11Debloat by Raphire and contributors](https://github.com/Raphire/Win11Debloat). The original copyright notice and [MIT license](LICENSE) are preserved.
+The launcher runs `Win11Debloat.ps1`. WinGet processes one package at a time using exact IDs from the [app catalog](Config/InstallApps.json). Existing versions are kept. Check each program’s license terms, especially for commercial use.
+
+Installations apply to the active session or computer, even if you selected a different user for app removal. Keep WinGet installed to use the app picker again.
+
+[Installer checks](Tests/CheckInstallApps.ps1) validate profiles, package arguments and simulated WinGet results offline. The [Win11Debloat guide](https://github.com/Raphire/Win11Debloat/wiki) covers the original settings and command-line options.
+
+</details>
+
+## Credits and license
+
+Debloat Pro Max adds the app installer to [Win11Debloat by Raphire and contributors](https://github.com/Raphire/Win11Debloat). See the [MIT license](LICENSE).
